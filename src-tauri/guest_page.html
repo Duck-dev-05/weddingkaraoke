@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>ViKara Wedding - Yêu cầu bài hát</title>
+  <link rel="stylesheet" href="https://unpkg.com/@cdematos/flexicons@1.0.0/css/flexicons.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #e85d04;
+      --primary-dark: #bf4e03;
+      --background: #ffffff;
+      --card: #f8f9fa;
+      --text: #212529;
+      --muted: #6c757d;
+      --success: #28a745;
+      --error: #dc3545;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Be Vietnam Pro", sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: var(--background);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .status {
+      margin-bottom: 24px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .status.connecting {
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeeba;
+    }
+
+    .status.ready {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c6e2b5;
+    }
+
+    .status.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .search-section {
+      margin-bottom: 24px;
+      width: 100%;
+    }
+
+    .search-box {
+      width: 100%;
+      background: white;
+      border: 2px solid var(--muted);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 16px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+
+    .search-box::placeholder {
+      color: var(--muted);
+    }
+
+    .search-btn {
+      margin-left: 8px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 0 20px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .search-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .search-btn:disabled {
+      background: var(--muted);
+      cursor: not-allowed;
+    }
+
+    .results {
+      width: 100%;
+      margin-top: 16px;
+    }
+
+    .result-item {
+      background: white;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: box-shadow 0.2s;
+    }
+
+    .result-item:hover {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .result-thumbnail {
+      width: 80px;
+      height: 45px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      object-fit: cover;
+      background: #eee;
+    }
+
+    .result-info {
+      flex: 1;
+    }
+
+    .result-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 220px;
+    }
+
+    .result-channel {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 220px;
+    }
+
+    .result-duration {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: background 0.2s;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .submit-btn:disabled {
+      background: var(--muted);
+      cursor: not-allowed;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .loading {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .loading.visible {
+      display: flex;
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 3px solid var(--muted);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .caution {
+      margin-top: 20px;
+      padding: 12px;
+      background: #fff8e1;
+      border: 1px solid #ffeaa7;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #856404;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ViKara Wedding</h1>
+      <p class="subtitle">Yêu cầu bài hát qua QR</p>
+    </header>
+
+    <div id="status" class="status connecting">Đang chờ kết nối...</div>
+
+    <div class="search-section">
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <span>Tìm bài hát...</span>
+      </div>
+      <input 
+        type="text" 
+        class="search-box" 
+        id="searchInput" 
+        placeholder="Tìm bài hát Karaoke trên YouTube..."
+        autocomplete="off"
+      >
+      <button class="search-btn" id="searchBtn" disabled>Tìm</button>
+    </div>
+
+    <div class="results" id="results">
+      <!-- Results will be inserted here -->
+    </div>
+
+    <button class="submit-btn" id="submitBtn" disabled>Gửi yêu cầu</button>
+
+    <div class="caution">
+      Các bài hát không tìm thấy hoặc không khả dụng sẽ bị bỏ qua.
+    </div>
+  </div>
+
+  <script>
+    // Global state
+    let currentResults = [];
+
+    // Connect to the guest server and check its service status.
+    function connectBackend() {
+      checkBackendStatus();
+    }
+
+    async function checkBackendStatus() {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3000);
+      try {
+        const response = await fetch('/api/status', {
+          method: 'GET',
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+
+        if (response.ok) {
+          let data = null;
+          try {
+            data = await response.json();
+          } catch (_) {
+            data = null;
+          }
+          if (!data || data.status === 'ok') {
+            const youtube = data && data.youtube ? data.youtube : null;
+            if (youtube && youtube.available === false) {
+              const message = youtube.configured === false
+                ? 'Máy chủ chưa cấu hình tìm kiếm YouTube.'
+                : 'Tìm kiếm YouTube tạm thời không khả dụng.';
+              showStatus('error', message);
+              setTimeout(checkBackendStatus, 5000);
+              return;
+            }
+            showStatus('ready', 'Đã kết nối với máy chủ');
+            enableSearch();
+            return;
+          }
+        }
+        showStatus('connecting', 'Đang chờ kết nối...');
+        setTimeout(checkBackendStatus, 1000);
+      } catch (e) {
+        clearTimeout(timer);
+        showStatus('connecting', 'Đang chờ kết nối...');
+        setTimeout(checkBackendStatus, 1000);
+      }
+    }
+
+    function showStatus(type, message) {
+      const statusEl = document.getElementById('status');
+      statusEl.className = `status ${type}`;
+      statusEl.textContent = message;
+    }
+
+    function enableSearch() {
+      const searchBtn = document.getElementById('searchBtn');
+      searchBtn.disabled = false;
+    }
+
+    // Search YouTube via the backend
+    async function searchSongs() {
+      const input = document.getElementById('searchInput');
+      const query = input.value.trim();
+      if (!query) return;
+
+      showLoading(true);
+      document.getElementById('searchBtn').disabled = true;
+
+      try {
+        const response = await fetch(`/api/search?q=${encodeURIComponent(query)}`, {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+          }
+        });
+
+        let data = null;
+        try {
+          data = await response.json();
+        } catch (_) {
+          data = null;
+        }
+
+        if (!response.ok) {
+          const code = data && data.code;
+          if (code === 'QUOTA_EXCEEDED') {
+            showError('Tìm kiếm YouTube tạm hết hạn mức. Vui lòng thử lại sau.');
+          } else if (code === 'INVALID_CREDENTIALS' || code === 'NOT_CONFIGURED') {
+            showError('Máy chủ chưa cấu hình YouTube hợp lệ.');
+          } else if (code === 'NETWORK_ERROR') {
+            showError('Không thể kết nối YouTube. Vui lòng thử lại.');
+          } else {
+            showError('Không thể tìm kiếm bài hát. Vui lòng thử lại.');
+          }
+          return;
+        }
+
+        currentResults = (data && data.results) || [];
+
+        renderResults(currentResults);
+        document.getElementById('submitBtn').disabled = currentResults.length === 0;
+      } catch (error) {
+        console.error('Search error:', error);
+        showError('Không thể tìm kiếm bài hát. Vui lòng thử lại.');
+      } finally {
+        showLoading(false);
+        document.getElementById('searchBtn').disabled = false;
+      }
+    }
+
+    function renderResults(results) {
+      const resultsEl = document.getElementById('results');
+      resultsEl.innerHTML = '';
+
+      if (results.length === 0) {
+        resultsEl.innerHTML = `
+          <div class="empty-state">
+            <svg width="40" height="40" style="margin: 0 auto 12px; color: var(--muted);" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/><path d="M0 0h24v24H0V0zm0 0h24v24H0V0z" fill="none"/></svg>
+            <p>Không tìm thấy kết quả</p>
+            <p style="font-size: 12px; margin: 8px 0 0;">Thử từ khóa khác</p>
+          </div>
+        `;
+        return;
+      }
+
+      results.forEach(result => {
+        const div = document.createElement('div');
+        div.className = 'result-item';
+        div.innerHTML = `
+          <img class="result-thumbnail" src="${result.thumbnail_url || 'https://via.placeholder.com/80x45?text=No+Preview'}" alt="${result.title}">
+          <div class="result-info">
+            <div class="result-title">${result.title}</div>
+            <div class="result-channel">${result.channel}</div>
+            <div class="result-duration">${result.duration_seconds ? Math.floor(result.duration_seconds / 60): ''}:${String(Math.floor(result.duration_seconds % 60)).padStart(2, '0')}</div>
+          </div>
+        `;
+        div.addEventListener('click', () => selectResult(result));
+        resultsEl.appendChild(div);
+      });
+    }
+
+    function selectResult(result) {
+      // Fill the search input with the video ID or title
+      const input = document.getElementById('searchInput');
+      input.value = result.video_id || result.title;
+      
+      // Auto-submit the request
+      submitSongRequest(result);
+    }
+
+    async function submitSongRequest(result) {
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      showLoading(true);
+
+      try {
+        const response = await fetch('/api/request', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            guest: 'Khách',
+            songTitle: result.title,
+            artist: result.channel || '',
+            youtubeVideoId: result.video_id,
+            thumbnailUrl: result.thumbnail_url
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          showSuccess('Yêu cầu đã được chấp nhận tự động và thêm vào hàng chờ!');
+          setTimeout(() => {
+            window.close(); // Close the guest page
+          }, 2000);
+        } else {
+          showError(data.error || 'Lỗi khi gửi yêu cầu');
+        }
+      } catch (error) {
+        console.error('Submit error:', error);
+        showError('Không thể gửi yêu cầu. Vui lòng kiểm tra kết nối.');
+      } finally {
+        submitBtn.disabled = false;
+        showLoading(false);
+      }
+    }
+
+    function showLoading(visible) {
+      const loading = document.getElementById('loading');
+      if (visible) loading.classList.add('visible');
+      else loading.classList.remove('visible');
+    }
+
+    function showSuccess(message) {
+      // Show temporary success message
+      const resultsEl = document.getElementById('results');
+      resultsEl.innerHTML = `
+        <div style="background: #d4edda; border: 1px solid #c6e2b5; border-radius: 12px; padding: 16px; text-align: center; color: #155724;">
+          <svg width="24" height="24" style="margin: 0 auto 8px; color: #155724;" viewBox="0 0 24 24"><path d="M9 16a5 5 0 1 1-10 0 5 5 0 0 1 10 0zm3-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm7-5a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></svg>
+          <p>${message}</p>
+        </div>
+      `;
+    }
+
+    function showError(message) {
+      const resultsEl = document.getElementById('results');
+      resultsEl.innerHTML = `
+        <div style="background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 12px; padding: 16px; text-align: center; color: #721c24;">
+          <svg width="24" height="24" style="margin: 0 auto 8px; color: #721c24;" viewBox="0 0 24 24"><path d="M19.66 6.555a.75.75 0 0 0-1.06 0L15.11 5.5a.75.75 0 1 0-1.06 1.95l3.15 3.15a.75.75 0 0 0 .22.59h2.16a.75.75 0 1 0 .22-.59L19.66 6.555z"/><path d="M7.5 10.5c0-1.38 1.12-2.5 2.5-2.5s2.5 1.12 2.5 2.5v7.75l-2.5 1.5V10.5zm4.42 5.3c-.12-.6-.53-1.08-1.02-.82-.57.32-1.2.5-1.82.65-.59-.07-1.13-.2-1.58-.4l-1.57-1.57a.75.75 0 0 0-.66 0l-1.19 1.19c.03.37.06.75.06 1.15v5.45c0 .69.55 1.24 1.23 1.23.66.03 1.22-.06 1.57-.4.56-.36.95-.76.95-1.33V10.5c0-.57-.39-1.06-.95-.82zM12 2.5C6.48 2.5 2 6.48 2 12s4.48 9.5 10 9.5S18 17.52 18 12S13.52 2.5 12 2.5zm0-1.5c2.96 0 5.5 2.44 5.5 5.46s-2.54 5.46-5.5 5.46S6.5 10.96 6.5 8c0-2.96 2.54-5.46 5.5-5.46z"/></svg>
+          <p>${message}</p>
+        </div>
+      `;
+    }
+
+    // Initialize
+    connectBackend();
+    
+    // Event listeners
+    document.getElementById('searchBtn').addEventListener('click', searchSongs);
+    document.getElementById('searchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') searchSongs();
+    });
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      if (currentResults.length > 0) {
+        selectResult(currentResults[0]);
+      }
+    });
+  </script>
+</body>
+</html>

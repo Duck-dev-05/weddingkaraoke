@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ViKara Wedding",
+  "version": "1.0.0",
+  "identifier": "com.mductran.weddingkaraoke",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:14200",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost https://ipc.localhost; script-src 'self' 'unsafe-inline' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: asset: http://asset.localhost https://asset.localhost https://i.ytimg.com https://*.ytimg.com; media-src 'self' blob: data: asset: http://asset.localhost https://asset.localhost; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' ipc: http://ipc.localhost https://ipc.localhost https://www.googleapis.com https://www.youtube.com https://www.youtube-nocookie.com; font-src 'self' data:;",
+      "assetProtocol": {
+        "enable": true,
+        "scope": ["$VIDEO/**", "$DESKTOP/**", "$DOCUMENT/**", "$DOWNLOAD/**", "$HOME/**"]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "publisher": "ViKara Wedding",
+    "shortDescription": "Ứng dụng Karaoke & trình chiếu sân khấu tiệc cưới",
+    "longDescription": "ViKara Wedding giúp điều khiển Karaoke YouTube đã xác minh phát nhúng, màn hình TV ngoài toàn màn hình, video chào mừng và âm thanh sự kiện.",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["Vietnamese", "English"],
+        "displayLanguageSelector": false
+      }
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

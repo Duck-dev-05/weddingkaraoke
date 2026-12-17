@@ -1,0 +1,800 @@
+/* ============================================================
+   Desktop Mode — Independent Shell, Top Navigation & Pages
+   No sidebar, no sidebar spacing, no Admin Mode components.
+   ============================================================ */
+
+.dsk-shell {
+  height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Keep shared form controls on the active Desktop Mode theme tokens. */
+.dsk-shell.app-shell--ext-dark {
+  --bg: #17120d;
+  --bg-subtle: #2c2218;
+  --surface: var(--ext-card);
+  --surface-soft: var(--ext-card-hover);
+  --surface-warm: var(--ext-inset);
+  --border: var(--ext-border);
+  --border-strong: var(--ext-border-strong);
+  --text: var(--ext-text);
+  --text-secondary: var(--ext-text-sub);
+  --text-muted: var(--ext-text-muted);
+  --bronze: var(--ext-gold);
+  --gold: var(--ext-gold);
+  --gold-soft: rgba(222, 180, 115, 0.14);
+  --gold-border: var(--ext-border-strong);
+}
+
+.dsk-shell-main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Settings opens above the still-mounted Karaoke Stage. */
+.dsk-settings-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--ext-bg-glow), var(--ext-bg);
+  color: var(--ext-text);
+}
+
+/* Stage stays mounted only to preserve playback; it is not shown under Settings. */
+.dsk-body-grid.is-backgrounded {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Top Navigation Additions ---------- */
+
+.dsk-brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  flex: none;
+}
+
+.dsk-settings-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--ext-border);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.05);
+  min-width: 0;
+}
+
+.dsk-settings-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ext-text-sub);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.dsk-settings-nav-pill:hover {
+  color: var(--ext-text);
+  background: var(--ext-card-hover);
+}
+
+.dsk-settings-nav-pill.active {
+  color: var(--ext-gold);
+  background: var(--ext-card);
+  border-color: var(--ext-border-strong);
+}
+
+.dsk-mini-nowplaying {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 220px;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px 0 5px;
+  border: 1px solid var(--ext-border);
+  border-radius: 999px;
+  background: var(--ext-card);
+  font-size: 12px;
+  color: var(--ext-text-sub);
+}
+
+.dsk-mini-play-btn {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ext-gold-grad);
+  color: var(--ext-gold-ink);
+  cursor: pointer;
+}
+
+.dsk-mini-song-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ext-text);
+  font-weight: 500;
+}
+
+.dsk-back-stage-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--ext-border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ext-text);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.dsk-back-stage-btn:hover {
+  background: var(--ext-card-hover);
+}
+
+/* ---------- Desktop Settings Page ---------- */
+
+.dsk-settings-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 22px 30px;
+}
+
+.dsk-settings-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.dsk-settings-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dsk-set-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--ext-border);
+  border-radius: 16px;
+  background: var(--ext-card);
+  box-shadow: 0 14px 32px -26px rgba(0, 0, 0, 0.5);
+}
+
+.dsk-set-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.dsk-set-card-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+
+.dsk-set-icon {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--ext-border);
+  border-radius: 10px;
+  background: var(--ext-inset);
+  color: var(--ext-gold);
+}
+
+.dsk-set-card-head h2 {
+  margin: 0 0 3px;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--ext-text);
+}
+
+.dsk-set-card-head p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ext-text-sub);
+}
+
+
+
+
+
+
+
+
+.dsk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--ext-border-strong);
+  border-radius: 9px;
+  background: var(--ext-inset);
+  color: var(--ext-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+}
+
+.dsk-btn:hover:not(:disabled) {
+  background: var(--ext-card-hover);
+}
+
+.dsk-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dsk-btn.is-primary {
+  border-color: transparent;
+  background: var(--ext-gold-grad);
+  color: var(--ext-gold-ink);
+}
+
+.dsk-btn.is-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  background: var(--ext-gold-grad);
+}
+
+.dsk-btn.is-danger {
+  border-color: rgba(235, 133, 123, 0.42);
+  background: rgba(190, 80, 60, 0.1);
+  color: #e5857b;
+}
+
+.dsk-btn.is-compact {
+  min-height: 26px;
+  padding: 0 9px;
+  font-size: 11.5px;
+}
+
+.dsk-alert {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid var(--ext-border);
+  border-radius: 10px;
+  background: var(--ext-inset);
+  color: var(--ext-text-sub);
+  font-size: 12.5px;
+}
+
+.dsk-alert.is-error {
+  border-color: rgba(235, 133, 123, 0.42);
+  background: rgba(190, 80, 60, 0.1);
+  color: #e5857b;
+}
+
+.dsk-warning-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid rgba(235, 176, 91, 0.4);
+  border-radius: 12px;
+  background: rgba(235, 176, 91, 0.08);
+  color: var(--ext-text-sub);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.dsk-warning-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dsk-warning-copy strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ext-text);
+}
+
+.dsk-warning-copy strong svg {
+  color: var(--ext-gold);
+  flex: none;
+}
+
+.dsk-empty-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px;
+  border: 1px dashed var(--ext-border-strong);
+  border-radius: 12px;
+  color: var(--ext-text-sub);
+  font-size: 12.5px;
+}
+
+.dsk-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dsk-slider-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dsk-slider-block {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dsk-slider-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ext-text-sub);
+  font-size: 12.5px;
+}
+
+.dsk-slider-label-row strong {
+  color: var(--ext-text);
+  font-weight: 600;
+}
+
+.dsk-device-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--ext-border);
+  border-radius: 12px;
+  background: var(--ext-inset);
+}
+
+.dsk-device-summary-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 12.5px;
+}
+
+.dsk-device-summary-info strong {
+  color: var(--ext-text);
+  font-weight: 600;
+}
+
+.dsk-device-summary-info span {
+  color: var(--ext-text-sub);
+  font-size: 12px;
+}
+
+.dsk-toggle-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.dsk-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid var(--ext-border);
+}
+
+.dsk-toggle-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.dsk-toggle-row:last-child {
+  padding-bottom: 0;
+}
+
+.dsk-toggle-row > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dsk-toggle-row strong {
+  color: var(--ext-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dsk-toggle-row > div:first-child > span {
+  color: var(--ext-text-sub);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.dsk-screen-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--ext-border);
+  border-radius: 12px;
+  background: var(--ext-inset);
+}
+
+.dsk-screen-box-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dsk-screen-box-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ext-gold);
+}
+
+.dsk-screen-box-meta > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--ext-text);
+}
+
+.dsk-screen-box-meta strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dsk-screen-box-meta span {
+  color: var(--ext-text-sub);
+  font-size: 12px;
+}
+
+.dsk-detected-screens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dsk-screen-chip {
+  display: inline-flex;
+  padding: 3px 9px;
+  border: 1px solid var(--ext-border);
+  border-radius: 999px;
+  background: var(--ext-card);
+  color: var(--ext-text-sub);
+  font-size: 11.5px;
+}
+
+.dsk-hotkeys-box {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid var(--ext-border);
+  border-radius: 12px;
+  background: var(--ext-inset);
+}
+
+.dsk-hotkeys-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ext-text-sub);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dsk-hotkeys-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px 14px;
+}
+
+.dsk-hotkeys-grid > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ext-text-sub);
+  font-size: 12px;
+}
+
+.dsk-hotkeys-grid kbd {
+  padding: 2px 7px;
+  border: 1px solid var(--ext-border-strong);
+  border-radius: 6px;
+  background: var(--ext-card);
+  color: var(--ext-text);
+  font-family: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.dsk-storage-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 4px;
+  color: var(--ext-text-muted);
+  font-size: 11.5px;
+}
+
+.dsk-apikey-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dsk-apikey-form .field-input {
+  flex: 1;
+  min-width: 220px;
+}
+
+/* Microphone check */
+.dsk-mic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dsk-mic-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--ext-border);
+  border-radius: 10px;
+  background: var(--ext-inset);
+  color: var(--ext-text-sub);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dsk-mic-row:hover {
+  background: var(--ext-card-hover);
+}
+
+.dsk-mic-row.is-selected {
+  border-color: var(--ext-border-strong);
+  color: var(--ext-text);
+}
+
+.dsk-mic-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dsk-mic-tag {
+  flex: none;
+  padding: 2px 7px;
+  border: 1px solid var(--ext-border);
+  border-radius: 999px;
+  color: var(--ext-text-muted);
+  font-size: 11px;
+}
+
+.dsk-mic-check {
+  flex: none;
+  color: var(--ext-gold);
+}
+
+.dsk-mic-meter-box {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 11px 12px;
+  border: 1px solid var(--ext-border);
+  border-radius: 12px;
+  background: var(--ext-inset);
+}
+
+.dsk-mic-meter-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--ext-text-sub);
+  font-size: 12px;
+}
+
+.dsk-mic-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ext-border);
+}
+
+.dsk-mic-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ext-gold-grad);
+  transition: width 0.08s linear;
+}
+
+/* ---------- Desktop Mode Responsive ---------- */
+
+/* Flexible top bar: prevent groups from colliding at any window size. */
+.dsk-topbar {
+  gap: 10px;
+  padding: 0 16px;
+}
+
+.dsk-topbar-left {
+  flex: 1 1 auto;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.dsk-topbar-right {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.dsk-settings-nav {
+  flex: 0 1 auto;
+}
+
+/* Medium screens: drop secondary text labels before controls collide. */
+@media (max-width: 1640px) {
+  .dsk-mini-nowplaying {
+    display: none;
+  }
+}
+
+@media (max-width: 1640px) {
+  .dsk-screen-status,
+  .dsk-back-stage-btn,
+  .ext-fullscreen-pill {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+    flex: none;
+  }
+
+  .dsk-screen-status span,
+  .dsk-back-stage-btn span,
+  .dsk-top-action-label,
+  .ext-fullscreen-pill span {
+    display: none;
+  }
+
+  .dsk-screen-status,
+  .dsk-back-stage-btn {
+    height: 32px;
+  }
+
+  .dsk-top-action-btn {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .dsk-mode-badge {
+    width: 32px;
+    padding: 0;
+    justify-content: center;
+    flex: none;
+  }
+
+  .dsk-mode-badge span,
+  .dsk-settings-nav-pill span {
+    display: none;
+  }
+
+  .dsk-settings-nav-pill {
+    padding: 0 9px;
+  }
+}
+
+@media (max-width: 860px) {
+  .dsk-settings-scroll {
+    padding: 14px 14px 24px;
+  }
+}
+
+@media (max-width: 720px) {
+  .dsk-topbar {
+    gap: 6px;
+    padding: 0 10px;
+  }
+
+  .dsk-brand-copy,
+  .ext-topbar-sep {
+    display: none;
+  }
+
+  .dsk-topbar-left,
+  .dsk-topbar-right {
+    gap: 6px;
+  }
+
+  .dsk-settings-nav {
+    padding: 2px;
+  }
+}
+
+/* QR Guest Request overlay: does not affect the main workspace layout. */
+.qr-desktop-display {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  padding: 8px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.qr-desktop-display .qr-code-image {
+  display: block;
+  width: 150px;
+  height: 150px;
+}
+
+.qr-code-display .qr-loading,
+.qr-code-display .qr-error-fallback,
+.qr-code-display .qr-fallback-text {
+  font-size: 12px;
+  color: #333;
+}

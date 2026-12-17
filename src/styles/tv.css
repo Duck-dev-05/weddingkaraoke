@@ -1,0 +1,1010 @@
+/* ============================================================
+   ViKara Wedding — TV Mode (External Display & Preview)
+   Design Concept: Dark Espresso & Champagne-Gold Wedding Stage (1080p & 4K)
+   ============================================================ */
+
+/* ---------- Sync / Connecting Screen ---------- */
+
+.tv-connecting {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.1vh, 22px);
+  padding: 5vh 6vw;
+  color: #f6ebd9;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 42%, rgba(218, 173, 106, 0.16), transparent 72%),
+    linear-gradient(160deg, #16100b 0%, #0b0805 60%, #140e09 100%);
+  text-align: center;
+}
+
+.tv-connecting-emblem {
+  color: #deb473;
+  display: inline-grid;
+  place-items: center;
+}
+
+.tv-connecting-emblem svg {
+  width: clamp(44px, 3vw, 88px);
+  height: auto;
+}
+
+.tv-connecting-brand {
+  font-family: var(--serif);
+  font-size: clamp(34px, 2.8vw, 76px);
+  font-weight: 500;
+  color: #f8eedc;
+  letter-spacing: 0.02em;
+}
+
+.tv-connecting p {
+  font-size: clamp(14px, 1vw, 26px);
+  color: #bba382;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Root Stage Shell (3-Row Safe Grid) ---------- */
+
+.tv-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: clamp(20px, 3.2vh, 66px) clamp(28px, 4vw, 136px);
+  color: #f7efe2;
+  background: #0d0805;
+  user-select: none;
+  animation: tv-stage-in 0.3s ease;
+}
+
+@keyframes tv-stage-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tv-content-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Layered Stage Lighting, Silk Ribbons & Floral Corners ---------- */
+
+.tv-backdrop-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0.16;
+  filter: sepia(0.35) saturate(0.8) brightness(0.55) blur(1px);
+  transition: opacity 0.6s ease, filter 0.6s ease;
+}
+
+.tv-overlay.tv-mode-karaoke .tv-backdrop-img {
+  opacity: 0.48;
+  filter: saturate(0.88) brightness(0.74);
+}
+
+.tv-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 36% at 36% 4%, rgba(226, 178, 108, 0.24), transparent 72%),
+    radial-gradient(ellipse 58% 54% at 44% 52%, rgba(196, 146, 82, 0.13), transparent 74%),
+    radial-gradient(ellipse 42% 46% at 86% 68%, rgba(214, 162, 92, 0.14), transparent 72%),
+    linear-gradient(168deg, rgba(24, 17, 11, 0.88) 0%, rgba(12, 8, 5, 0.78) 54%, rgba(20, 14, 9, 0.92) 100%);
+  transition: opacity 0.5s ease;
+}
+
+.tv-overlay.tv-mode-karaoke .tv-atmosphere {
+  opacity: 0.56;
+}
+
+.tv-silk-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.tv-overlay.tv-mode-karaoke .tv-silk-svg {
+  opacity: 0.34;
+}
+
+.tv-floral-corner {
+  position: absolute;
+  bottom: 0;
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.tv-floral-corner.is-left {
+  left: 0;
+  width: clamp(200px, 21.5vw, 560px);
+  height: auto;
+}
+
+.tv-floral-corner.is-right {
+  right: 0;
+  width: clamp(150px, 15.5vw, 410px);
+  height: auto;
+}
+
+.tv-overlay.tv-mode-karaoke .tv-floral-corner {
+  opacity: 0.32;
+}
+
+.tv-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 6, 4, 0.62) 0%,
+    rgba(9, 6, 4, 0.08) 22%,
+    rgba(9, 6, 4, 0.06) 64%,
+    rgba(9, 6, 4, 0.76) 100%
+  );
+}
+
+/* ---------- Top Stage Header ---------- */
+
+.tv-top {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 44px);
+}
+
+.tv-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.4vw, 34px);
+  flex: none;
+}
+
+.tv-overlay .brand {
+  flex-direction: row;
+  gap: clamp(9px, 0.72vw, 18px);
+  color: #e2b877;
+}
+
+.tv-overlay .brand-mark {
+  width: clamp(32px, 2.3vw, 60px);
+  height: auto;
+}
+
+.tv-overlay .brand-logo-img {
+  width: clamp(32px, 2.3vw, 60px);
+  height: clamp(32px, 2.3vw, 60px);
+}
+
+.tv-overlay .brand-text {
+  align-items: flex-start;
+}
+
+.tv-overlay .brand-name {
+  color: #f7ecda;
+  font-size: clamp(23px, 1.75vw, 48px);
+}
+
+.tv-overlay .brand-sub {
+  margin-top: clamp(2px, 0.25vh, 6px);
+  padding-left: 0;
+  font-size: clamp(8px, 0.56vw, 15px);
+  letter-spacing: 0.34em;
+  color: #d6b17a;
+}
+
+.tv-top-hairline {
+  flex: 1;
+  height: 1px;
+  align-self: flex-end;
+  margin-bottom: clamp(4px, 0.5vh, 10px);
+  background: linear-gradient(
+    90deg,
+    rgba(226, 188, 130, 0.42) 0%,
+    rgba(226, 188, 130, 0.16) 82%,
+    transparent 100%
+  );
+}
+
+.tv-top-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1vw, 24px);
+  flex: none;
+}
+
+.tv-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(7px, 0.52vw, 13px);
+  padding: clamp(5px, 0.58vh, 12px) clamp(12px, 1vw, 26px);
+  border-radius: 99px;
+  border: 1px solid rgba(226, 190, 134, 0.24);
+  background: rgba(26, 19, 13, 0.64);
+  backdrop-filter: blur(8px);
+  font-size: clamp(11px, 0.76vw, 20px);
+  font-weight: 500;
+  color: #efe2cd;
+  white-space: nowrap;
+}
+
+.tv-green-dot {
+  width: clamp(7px, 0.48vw, 12px);
+  height: clamp(7px, 0.48vw, 12px);
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.78);
+  flex: none;
+}
+
+.tv-top-sep {
+  width: 1px;
+  height: clamp(14px, 1.3vh, 26px);
+  background: rgba(226, 190, 134, 0.26);
+}
+
+.tv-clock-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(6px, 0.45vw, 11px);
+  color: #ead7bc;
+}
+
+.tv-clock-icon {
+  width: clamp(13px, 0.92vw, 24px);
+  height: clamp(13px, 0.92vw, 24px);
+  color: #d7b27c;
+}
+
+.tv-clock {
+  font-size: clamp(13px, 0.96vw, 25px);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: #f3e4cd;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Discrete close button only for single-monitor Desktop preview */
+.tv-preview-close {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(240, 214, 176, 0.24);
+  background: rgba(24, 17, 11, 0.72);
+  color: #ead9c0;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.2s ease, background 0.15s ease;
+}
+
+.tv-overlay.is-preview:hover .tv-preview-close,
+.tv-preview-close:focus-visible {
+  opacity: 1;
+}
+
+.tv-preview-close:hover {
+  background: rgba(38, 27, 17, 0.92);
+}
+
+/* ---------- Main Stage Area ---------- */
+
+.tv-stage {
+  position: relative;
+  z-index: 5;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ============================================================
+   State A: Welcome / Idle Screen (Matches Luxury Gold Stage)
+   ============================================================ */
+
+.tv-welcome {
+  width: 100%;
+  max-width: min(92vw, 2520px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  animation: tv-content-fade 0.36s ease;
+}
+
+/* Left Centered Calligraphic Greeting */
+.tv-welcome-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+  padding: 0 clamp(8px, 1vw, 28px);
+}
+
+.tv-welcome-greeting {
+  margin-top: clamp(10px, 1.4vh, 28px);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(22px, 1.95vw, 54px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: #f6ecdc;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+}
+
+.tv-couple-script {
+  margin-top: clamp(6px, 1vh, 20px);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(12px, 1.3vw, 36px);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.06;
+  padding: 0.04em 0.14em;
+  background: linear-gradient(
+    180deg,
+    #fff5de 0%,
+    #f3cf92 46%,
+    #d6a35c 76%,
+    #fae2b4 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 26px rgba(0, 0, 0, 0.62));
+}
+
+.tv-script-name {
+  font-size: clamp(56px, 6.2vw, 174px);
+  letter-spacing: 0.01em;
+}
+
+.tv-script-amp {
+  font-size: clamp(40px, 4.1vw, 114px);
+  opacity: 0.92;
+}
+
+.tv-heart-flourish {
+  width: min(100%, clamp(260px, 34vw, 920px));
+  height: auto;
+  margin-top: clamp(-6px, -0.4vh, -2px);
+  filter: drop-shadow(0 0 12px rgba(246, 202, 128, 0.42));
+}
+
+.tv-welcome-support {
+  margin-top: clamp(8px, 1vh, 20px);
+  max-width: min(86vw, 1560px);
+  font-family: var(--serif);
+  font-size: clamp(15px, 1.32vw, 36px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(245, 234, 216, 0.88);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  text-wrap: balance;
+}
+
+/* ---------- Bottom Stage Strip ---------- */
+
+.tv-bottom {
+  position: relative;
+  z-index: 5;
+}
+
+.tv-welcome-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(18px, 2vw, 48px);
+}
+
+/* Bottom-Right Handwritten "Thank You! ♡" */
+.tv-thankyou {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: #e8c489;
+  transform: rotate(-5deg);
+  transform-origin: right bottom;
+  flex: none;
+  filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.65));
+}
+
+.tv-thankyou-text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(22px, 1.95vw, 54px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  padding-right: clamp(10px, 0.9vw, 24px);
+}
+
+.tv-thankyou-swirl {
+  width: clamp(92px, 8.2vw, 224px);
+  height: auto;
+  margin-top: clamp(-4px, -0.3vh, -2px);
+}
+
+/* Karaoke Active Bottom Transport Strip */
+.tv-karaoke-bar {
+  padding: clamp(10px, 1.2vh, 22px) clamp(16px, 1.5vw, 38px);
+  border-radius: 99px;
+  border: 1px solid rgba(224, 186, 126, 0.2);
+  background: rgba(18, 13, 8, 0.68);
+  backdrop-filter: blur(12px);
+  display: grid;
+  grid-template-columns: auto auto minmax(120px, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 1.8vw, 46px);
+}
+
+.tv-time {
+  font-size: clamp(13px, 0.95vw, 26px);
+  font-variant-numeric: tabular-nums;
+  color: #dfd0b8;
+}
+
+.tv-progress {
+  height: clamp(3px, 0.34vh, 7px);
+  border-radius: 99px;
+  background: rgba(250, 235, 212, 0.18);
+  overflow: hidden;
+}
+
+.tv-progress span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #d7a660, #f7d9a0);
+  transition: width 0.45s linear;
+}
+
+.tv-upnext-inline {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(8px, 0.65vw, 18px);
+  max-width: min(36vw, 920px);
+  min-width: 0;
+}
+
+.tv-upnext-label {
+  font-size: clamp(10px, 0.68vw, 18px);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #bfa686;
+  flex: none;
+}
+
+.tv-upnext-value {
+  font-size: clamp(13px, 0.96vw, 27px);
+  font-weight: 600;
+  color: #f6e9d4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Narrow Window Fallback (Small In-App Preview) ---------- */
+
+@media (max-width: 920px) {
+  .tv-welcome {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 22px;
+  }
+
+}
+
+@media (max-width: 720px) {
+  .tv-status-pill,
+.tv-top-sep,
+.tv-upnext-inline,
+.tv-thankyou {
+    display: none;
+  }
+
+  .tv-karaoke-bar {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+
+/* External TV window: hide mouse cursor when idle */
+body.tv-cursor-hidden,
+body.tv-cursor-hidden * {
+  cursor: none !important;
+}
+
+/* ---------- YouTube Karaoke Singing Stage (Full-Bleed KTV Cinema) ---------- */
+
+.tv-overlay.is-youtube-video,
+.tv-overlay.tv-theme-light.is-youtube-video {
+  padding: 0;
+  display: block;
+  background: #000000;
+}
+
+.tv-youtube-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.tv-ktv-hud {
+  position: absolute;
+  top: clamp(10px, 1.4vh, 22px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  max-width: min(62vw, 960px);
+  pointer-events: none;
+}
+
+.tv-ktv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(8px, 0.7vw, 14px);
+  max-width: 100%;
+  padding: clamp(5px, 0.55vh, 9px) clamp(14px, 1.2vw, 24px);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 240, 212, 0.18);
+  background: rgba(10, 8, 6, 0.56);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.65);
+  font-size: clamp(11px, 0.76vw, 18px);
+  color: rgba(247, 238, 222, 0.92);
+  white-space: nowrap;
+}
+
+.tv-ktv-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.7);
+  flex: none;
+}
+
+.tv-ktv-dot.is-paused {
+  background: #f5b954;
+  box-shadow: 0 0 8px rgba(245, 185, 84, 0.65);
+}
+
+.tv-ktv-next strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.tv-ktv-next {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.tv-ktv-sep {
+  width: 1px;
+  height: 12px;
+  background: rgba(255, 240, 212, 0.24);
+  flex: none;
+}
+
+.tv-ktv-paused {
+  color: #f6cb78;
+  font-weight: 600;
+}
+
+.tv-ktv-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 7;
+}
+
+/* ============================================================
+   State B (Welcome): Full-Screen Wedding Video + Fixed Corner QR
+   ============================================================ */
+
+.tv-welcome-video-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #0b0704;
+  pointer-events: none;
+}
+
+.tv-overlay.is-welcome-video .tv-vignette {
+  background: linear-gradient(
+    180deg,
+    rgba(9, 6, 4, 0.68) 0%,
+    rgba(9, 6, 4, 0.04) 20%,
+    rgba(9, 6, 4, 0.02) 74%,
+    rgba(9, 6, 4, 0.74) 100%
+  );
+}
+
+/* ============================================================
+   Light Theme for External TV Mode (Warm Ivory & Champagne Gold)
+   Matches Desktop Light Theme when extDarkTheme is false
+   ============================================================ */
+
+.tv-connecting.tv-theme-light {
+  color: #2c2217;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 42%, rgba(204, 165, 102, 0.2), transparent 72%),
+    linear-gradient(160deg, #faf7f0 0%, #f3ecdf 60%, #f8f3e8 100%);
+}
+
+.tv-connecting.tv-theme-light .tv-connecting-emblem {
+  color: #9e783f;
+}
+
+.tv-connecting.tv-theme-light .tv-connecting-brand {
+  color: #2b2116;
+}
+
+.tv-connecting.tv-theme-light p {
+  color: #776652;
+}
+
+.tv-overlay.tv-theme-light {
+  color: #2b2116;
+  background: #f7f3ea;
+}
+
+.tv-overlay.tv-theme-light .tv-backdrop-img {
+  opacity: 0.08;
+  filter: sepia(0.28) saturate(0.65) brightness(1.18) blur(2px);
+}
+
+.tv-overlay.tv-theme-light.tv-mode-karaoke .tv-backdrop-img {
+  opacity: 0.14;
+  filter: sepia(0.2) saturate(0.72) brightness(1.08);
+}
+
+.tv-overlay.tv-theme-light .tv-atmosphere {
+  background:
+    radial-gradient(ellipse 46% 36% at 36% 4%, rgba(214, 174, 110, 0.24), transparent 72%),
+    radial-gradient(ellipse 58% 54% at 44% 52%, rgba(226, 194, 140, 0.18), transparent 74%),
+    radial-gradient(ellipse 42% 46% at 86% 68%, rgba(208, 168, 104, 0.2), transparent 72%),
+    linear-gradient(168deg, rgba(252, 249, 242, 0.94) 0%, rgba(245, 238, 225, 0.9) 54%, rgba(248, 242, 230, 0.96) 100%);
+}
+
+.tv-overlay.tv-theme-light .tv-silk-svg {
+  opacity: 0.68;
+  filter: saturate(0.95) brightness(0.92);
+}
+
+.tv-overlay.tv-theme-light .tv-floral-corner {
+  opacity: 0.78;
+  filter: brightness(1.04) contrast(0.92);
+}
+
+.tv-overlay.tv-theme-light .tv-vignette {
+  background: linear-gradient(
+    180deg,
+    rgba(244, 236, 222, 0.48) 0%,
+    rgba(248, 243, 233, 0) 22%,
+    rgba(248, 243, 233, 0) 68%,
+    rgba(236, 224, 203, 0.52) 100%
+  );
+}
+
+/* Header in Light Theme */
+.tv-overlay.tv-theme-light .brand {
+  color: #9b7438;
+}
+
+.tv-overlay.tv-theme-light .brand-name {
+  color: #2b2116;
+}
+
+.tv-overlay.tv-theme-light .brand-sub {
+  color: #8c6c3d;
+}
+
+.tv-overlay.tv-theme-light .tv-top-hairline {
+  background: linear-gradient(
+    90deg,
+    rgba(168, 130, 72, 0.42) 0%,
+    rgba(168, 130, 72, 0.16) 82%,
+    transparent 100%
+  );
+}
+
+.tv-overlay.tv-theme-light .tv-status-pill {
+  border-color: rgba(176, 140, 84, 0.36);
+  background: rgba(255, 252, 246, 0.84);
+  color: #36291b;
+  box-shadow: 0 4px 16px -8px rgba(72, 52, 24, 0.18);
+}
+
+.tv-overlay.tv-theme-light .tv-green-dot {
+  background: #22a055;
+  box-shadow: 0 0 8px rgba(34, 160, 85, 0.45);
+}
+
+.tv-overlay.tv-theme-light .tv-top-sep {
+  background: rgba(168, 130, 72, 0.3);
+}
+
+.tv-overlay.tv-theme-light .tv-clock-wrap {
+  color: #463626;
+}
+
+.tv-overlay.tv-theme-light .tv-clock-icon {
+  color: #9b7438;
+}
+
+.tv-overlay.tv-theme-light .tv-clock {
+  color: #2f2418;
+}
+
+.tv-overlay.tv-theme-light .tv-preview-close {
+  border-color: rgba(168, 130, 72, 0.34);
+  background: rgba(255, 252, 246, 0.88);
+  color: #36291b;
+}
+
+.tv-overlay.tv-theme-light .tv-preview-close:hover {
+  background: #ffffff;
+}
+
+/* Default Welcome Hero in Light Theme */
+
+.tv-overlay.tv-theme-light .tv-welcome-greeting {
+  color: #3a2d1f;
+  text-shadow: none;
+}
+
+.tv-overlay.tv-theme-light .tv-couple-script {
+  background: linear-gradient(
+    180deg,
+    #7e5822 0%,
+    #a97c38 45%,
+    #6e4a1b 82%,
+    #9c7130 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 14px rgba(133, 100, 48, 0.16));
+}
+
+.tv-overlay.tv-theme-light .tv-heart-flourish {
+  filter: sepia(0.35) brightness(0.72) contrast(1.18);
+}
+
+.tv-overlay.tv-theme-light .tv-welcome-support {
+  color: #4f4131;
+  text-shadow: none;
+}
+
+/* Keep video layers legible with frosted ivory header/footer chips in Light Theme */
+.tv-overlay.tv-theme-light.is-welcome-video .tv-vignette,
+.tv-overlay.tv-theme-light.is-youtube-video .tv-vignette {
+  background: linear-gradient(
+    180deg,
+    rgba(248, 243, 233, 0.78) 0%,
+    rgba(248, 243, 233, 0.04) 16%,
+    rgba(248, 243, 233, 0.02) 82%,
+    rgba(248, 243, 233, 0.8) 100%
+  );
+}
+
+/* Bottom Stage Strip in Light Theme */
+.tv-overlay.tv-theme-light .tv-karaoke-bar {
+  border-color: rgba(176, 140, 84, 0.36);
+  background: rgba(255, 252, 246, 0.88);
+  color: #4b3d2d;
+  box-shadow: 0 10px 28px -14px rgba(68, 48, 22, 0.22);
+}
+
+.tv-overlay.tv-theme-light .tv-thankyou {
+  color: #8e6931;
+  filter: drop-shadow(0 2px 8px rgba(133, 100, 48, 0.16));
+}
+
+.tv-overlay.tv-theme-light .tv-time {
+  color: #463626;
+}
+
+.tv-overlay.tv-theme-light .tv-progress {
+  background: rgba(154, 120, 68, 0.22);
+}
+
+.tv-overlay.tv-theme-light .tv-progress span {
+  background: linear-gradient(90deg, #9a7135, #c89b52);
+}
+
+.tv-overlay.tv-theme-light .tv-upnext-label {
+  color: #85725c;
+}
+
+.tv-overlay.tv-theme-light .tv-upnext-value {
+  color: #2b2116;
+}
+
+/* ============================================================
+   External TV Queue-Added Notification Toast
+   ============================================================ */
+
+@keyframes tv-queue-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tv-queue-toast {
+  position: absolute;
+  top: clamp(68px, 8.5vh, 128px);
+  right: clamp(24px, 3.2vw, 96px);
+  z-index: 12;
+  max-width: min(36vw, 460px);
+  padding: clamp(11px, 1vw, 18px) clamp(14px, 1.3vw, 24px);
+  border-radius: 16px;
+  border: 1.5px solid rgba(232, 193, 132, 0.56);
+  background: linear-gradient(
+    165deg,
+    rgba(28, 20, 12, 0.92) 0%,
+    rgba(16, 11, 7, 0.95) 100%
+  );
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 20px 44px -14px rgba(0, 0, 0, 0.78),
+    0 0 24px -10px rgba(232, 188, 120, 0.32);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+  animation: tv-queue-toast-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tv-overlay.is-youtube-video .tv-queue-toast {
+  top: clamp(54px, 6.5vh, 84px);
+}
+
+.tv-queue-toast-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: rgba(230, 190, 128, 0.18);
+  border: 1px solid rgba(230, 190, 128, 0.38);
+  color: #f2cf8d;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.tv-queue-toast-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tv-queue-toast-eyebrow {
+  font-size: clamp(10.5px, 0.72vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e4bd7e;
+}
+
+.tv-queue-toast-title {
+  font-size: clamp(13px, 0.96vw, 22px);
+  font-weight: 600;
+  color: #fff6e8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tv-queue-toast-by {
+  font-size: clamp(11px, 0.76vw, 16px);
+  color: rgba(235, 219, 196, 0.84);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tv-overlay.tv-theme-light:not(.is-youtube-video) .tv-queue-toast {
+  border-color: rgba(182, 144, 86, 0.56);
+  background: linear-gradient(
+    165deg,
+    rgba(255, 253, 249, 0.96) 0%,
+    rgba(246, 238, 224, 0.96) 100%
+  );
+  box-shadow:
+    0 18px 40px -14px rgba(56, 40, 18, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.tv-overlay.tv-theme-light:not(.is-youtube-video) .tv-queue-toast-icon {
+  background: rgba(181, 148, 93, 0.16);
+  border-color: rgba(181, 148, 93, 0.36);
+  color: #8f6a33;
+}
+
+.tv-overlay.tv-theme-light:not(.is-youtube-video) .tv-queue-toast-eyebrow {
+  color: #8f6a33;
+}
+
+.tv-overlay.tv-theme-light:not(.is-youtube-video) .tv-queue-toast-title {
+  color: #2b2116;
+}
+
+.tv-overlay.tv-theme-light:not(.is-youtube-video) .tv-queue-toast-by {
+  color: #635340;
+}
+
+/* QR Guest Request overlay on the TV presentation. */
+.tv-overlay .tv-qr-display {
+  position: absolute;
+  right: 2%;
+  bottom: 12%;
+  z-index: 20;
+  padding: 8px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+}
+
+.tv-overlay .tv-qr-display .qr-code-image {
+  display: block;
+  width: 200px;
+  height: 200px;
+}
+
+.tv-overlay .tv-qr-display .qr-loading,
+.tv-overlay .tv-qr-display .qr-error-fallback,
+.tv-overlay .tv-qr-display .qr-fallback-text {
+  font-size: 12px;
+  color: #222;
+}
+
